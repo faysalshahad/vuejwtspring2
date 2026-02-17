@@ -23,7 +23,8 @@
   </div>
 </template>
 
-<script>
+<!-- <script>
+ 
 import { getUserRole, logout } from "../auth/auth";
 
 export default {
@@ -44,6 +45,33 @@ export default {
     }
   }
 };
+</script> -->
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { getUserRole, logout } from "../auth/auth"
+
+const router = useRouter()
+const userRole = ref(null)
+
+// Get user role when component mounts
+onMounted(() => {
+  userRole.value = getUserRole()
+})
+
+// Check if user has specific role
+const hasRole = (requiredRole) => {
+  // Logic to check if user has the right role
+  // Note: If your backend returns an array of roles, use: userRole.value.includes(requiredRole)
+  return userRole.value === requiredRole
+}
+
+// Handle logout
+const handleLogout = () => {
+  logout()
+  router.push("/login")
+}
 </script>
 
 <style scoped>
